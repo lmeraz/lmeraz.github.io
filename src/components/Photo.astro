@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** Path under /images/optimized without the size, e.g. "photos/luis-mouth" */
+  name: string;
+  /** Dimensions of the original, so the browser reserves the right space */
+  width: number;
+  height: number;
+  alt: string;
+  /** How wide the photo is shown, for picking the right file */
+  sizes: string;
+  eager?: boolean;
+}
+
+const { name, width, height, alt, sizes, eager = false } = Astro.props;
+const WIDTHS = [480, 800, 1280];
+const srcset = (ext: string) =>
+  WIDTHS.map((w) => `/images/optimized/${name}-${w}.${ext} ${w}w`).join(', ');
+---
+
+<picture class="photo">
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <img
+    src={`/images/optimized/${name}-800.jpg`}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding={eager ? 'sync' : 'async'}
+  />
+</picture>
+
+<style>
+  .photo { display: block; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+</style>

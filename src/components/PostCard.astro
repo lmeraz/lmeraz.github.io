@@ -23,13 +23,11 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 
 <article class="post-card">
   <a href={`/blog/${id}`} class="post-card__link">
-    <h3 class="post-card__title">{title}</h3>
+    <h2 class="post-card__title">{title}</h2>
   </a>
   <div class="post-card__meta meta">
     <time datetime={pubDate.toISOString()}>{formattedDate}</time>
-    <span class="post-card__sep">&middot;</span>
     <span>{readingTime} min read</span>
-    <span class="post-card__sep">&middot;</span>
     <span>{category}</span>
   </div>
   <p class="post-card__description">{description}</p>
@@ -44,6 +42,7 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 
   .post-card__title {
     margin-bottom: 0.3rem;
+    font-size: var(--text-md);
   }
 
   .post-card__link:hover .post-card__title {
@@ -54,14 +53,10 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 1rem;
   }
 
-  .post-card__sep { opacity: 0.5; }
-
   .post-card__description {
-    font-size: 0.95rem;
-    color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 0.6rem;
   }

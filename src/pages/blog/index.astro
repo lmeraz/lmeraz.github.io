@@ -9,6 +9,8 @@ import { uniqueTags } from '../../lib/tags';
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
+// Filters only help once there is something to filter.
+const showFilters = posts.length > 5;
 const categories = ['All', ...CATEGORIES];
 const allTags = uniqueTags(posts);
 ---
@@ -21,7 +23,7 @@ const allTags = uniqueTags(posts);
     <div class="container">
       <h1 class="blog-listing__title">Writing</h1>
 
-      <div class="blog-listing__filters" id="blog-filters">
+      {showFilters && <div class="blog-listing__filters" id="blog-filters">
         <div class="blog-listing__categories">
           {categories.map(cat => (
             <button
@@ -37,7 +39,7 @@ const allTags = uniqueTags(posts);
             <button class="tag filter-tag" data-tag={tag}>{tag}</button>
           ))}
         </div>
-      </div>
+      </div>}
 
       <div class="blog-listing__posts" id="blog-posts">
         {posts.map(post => (
@@ -68,9 +70,7 @@ const allTags = uniqueTags(posts);
 
 <style>
   .blog-listing__title {
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
   }
 
   .blog-listing__filters {
@@ -85,8 +85,7 @@ const allTags = uniqueTags(posts);
   }
 
   .filter-btn {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font: inherit;
     background: none;
     border: none;
     color: var(--text-muted);
@@ -120,13 +119,13 @@ const allTags = uniqueTags(posts);
 </style>
 
 <script>
-  const filters = document.getElementById('blog-filters')!;
+  const filters = document.getElementById('blog-filters');
   const postsContainer = document.getElementById('blog-posts')!;
   const emptyMsg = document.getElementById('blog-empty')!;
 
   const items = Array.from(postsContainer.querySelectorAll<HTMLElement>('.blog-listing__item'));
-  const categoryBtns = Array.from(filters.querySelectorAll<HTMLButtonElement>('.filter-btn'));
-  const tagBtns = Array.from(filters.querySelectorAll<HTMLButtonElement>('.filter-tag'));
+  const categoryBtns = Array.from(filters?.querySelectorAll<HTMLButtonElement>('.filter-btn') ?? []);
+  const tagBtns = Array.from(filters?.querySelectorAll<HTMLButtonElement>('.filter-tag') ?? []);
 
   let activeCategory = 'All';
   let activeTag: string | null = null;

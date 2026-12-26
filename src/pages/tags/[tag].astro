@@ -29,10 +29,10 @@ const { tag, posts } = Astro.props;
 >
   <section class="section">
     <div class="container">
-      <h1 class="section-heading">#{tag}</h1>
+      <h1 style="margin-bottom: 0.75rem;">#{tag}</h1>
       <p class="meta" style="margin-bottom: 1.5rem;">
         {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-        &middot; <a href="/blog" class="text-link">View all posts</a>
+        <a href="/blog" class="text-link" style="margin-left: 1rem;">View all posts</a>
       </p>
 
       {posts.map(post => (
