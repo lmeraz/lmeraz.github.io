@@ -76,7 +76,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
       email: "contact@luismeraz.com",
       sameAs: [
         ...socials.map(s => s.href),
-        ...castingProfiles.map(p => p.href),
+        ...castingProfiles.filter(p => !p.hidden).map(p => p.href),
         "https://github.com/lmeraz",
       ],
     },

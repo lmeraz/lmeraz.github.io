@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="footer__bottom">
       <ul class="footer__socials">
         {[...socials, ...castingProfiles].map(s => (
-          <li>
+          <li hidden={s.hidden}>
             <a class="footer-social-link" href={s.href} aria-label={`Luis Meraz on ${s.label}`} rel="noopener noreferrer" target="_blank">
               {s.label}
             </a>
