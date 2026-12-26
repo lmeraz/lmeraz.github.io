@@ -1,9 +1,10 @@
 ---
 const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
 
 const links = [
   { href: '/#reel', label: 'Reel' },
-  { href: '/#resume', label: 'Résumé' },
+  { href: '/#credits', label: 'Credits' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Writing' },
   { href: '/#contact', label: 'Contact' },
@@ -11,14 +12,16 @@ const links = [
 ---
 
 <header class="site-header">
-  <nav class="site-header__inner container" aria-label="Primary">
-    <a href="/" class="site-logo">Luis Meraz</a>
+  <nav class="site-header__inner" aria-label="Primary">
+    {/* The homepage says the name in its headline instead. */}
+    {!isHome && <a href="/" class="site-logo">Luis Meraz</a>}
     <ul class="nav-list">
       {links.map(link => (
         <li>
           <a
             href={link.href}
-            class:list={['nav-link', { 'nav-link--active': currentPath.startsWith(link.href) }]}
+            class="nav-link"
+            aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -30,43 +33,44 @@ const links = [
 
 <style>
   .site-header {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 0 var(--gutter);
   }
 
   .site-header__inner {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
+    min-height: var(--header-height);
   }
 
   .site-logo {
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: var(--text);
+    padding: 0.5rem 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-md);
+    letter-spacing: -0.02em;
   }
 
   .nav-list {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   .nav-link {
-    font-size: 0.95rem;
-    color: var(--text-muted);
+    display: block;
+    padding: 0.6rem 0;
   }
 
-  .nav-link:hover { color: var(--text); }
+  .nav-link:hover { color: var(--accent); }
 
-  .nav-link--active {
-    color: var(--text);
+  .nav-link[aria-current] {
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1px;
   }
 
-  @media (max-width: 480px) {
-    .site-header__inner { flex-wrap: wrap; gap: 0.5rem; }
-    .nav-list { gap: 1rem; }
+  @media (max-width: 560px) {
+    .site-header__inner { flex-wrap: wrap; align-content: center; min-height: 0; padding: 0.4rem 0; }
+    .nav-list { width: 100%; gap: 0.5rem; justify-content: space-between; }
   }
 </style>

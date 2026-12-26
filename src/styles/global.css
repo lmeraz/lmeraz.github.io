@@ -1,18 +1,38 @@
 /* ── Tokens ────────────────────────────────────── */
 :root {
-  color-scheme: dark;
-  --bg: #1c1916;
-  --bg-surface: #292420;
-  --text: #e9e2d8;
-  --text-muted: #a2968a;
-  --accent: #e08d64;
-  --accent-hover: #eba57f;
-  --border: rgba(233, 226, 216, 0.16);
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-surface: #efeff1;
+  --text: #15151f;
+  --text-muted: #5a5b67;
+  --accent: #bf2f3a;
+  --accent-hover: #97212b;
+  --border: #d9d9de;
+  --leader: #a5a6b0;
   --focus-ring: var(--accent);
   --font-body: 'Source Serif 4', Georgia, serif;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Type scale: 17px times a fixed ratio per step. 1.2 on phones, 1.25 above.
+     Use these five sizes only; tell things apart by weight and color first. */
+  --ratio: 1.2;
+  --text-base: 1.0625rem;
+  --text-md: calc(var(--text-base) * var(--ratio));
+  --text-lg: calc(var(--text-md) * var(--ratio));
+  --text-xl: calc(var(--text-lg) * var(--ratio) * var(--ratio));
+  --text-name: calc(var(--text-xl) * var(--ratio));
   --content-width: 44rem;
   --reading-width: 70ch;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-height: 4.5rem;
+}
+
+@media (min-width: 701px) {
+  :root {
+    --ratio: 1.25;
+    /* Step 8, shrinking with small or short windows. */
+    --text-name: min(8vw, 16svh, 6.333rem);
+  }
 }
 
 /* ── Reset ─────────────────────────────────────── */
@@ -28,7 +48,7 @@ body {
   min-height: 100%;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   line-height: 1.7;
   color: var(--text);
   background-color: var(--bg);
@@ -42,15 +62,16 @@ ul { list-style: none; }
 
 /* ── Typography ────────────────────────────────── */
 h1, h2, h3 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
-h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
-h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); }
-h3 { font-size: 1.15rem; }
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-base); }
 
 code, pre {
   font-family: var(--font-mono);
@@ -58,8 +79,13 @@ code, pre {
 
 /* ── Layout ────────────────────────────────────── */
 .container {
-  width: min(90%, var(--content-width));
+  width: min(100% - 2 * var(--gutter), var(--content-width));
   margin: 0 auto;
+}
+
+.wide {
+  width: min(100% - 2 * var(--gutter), 78rem);
+  margin-inline: auto;
 }
 
 .reading-width {
@@ -71,17 +97,8 @@ code, pre {
   padding: clamp(2rem, 5vh, 3.5rem) 0;
 }
 
-/* ── Section headings ──────────────────────────── */
-.section-heading {
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-
 /* ── Meta text (dates, categories, counts) ─────── */
 .meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -141,12 +158,10 @@ code, pre {
 .prose img {
   width: 100%;
   height: auto;
-  border-radius: 4px;
   margin: 1.5rem 0;
 }
 .prose pre {
   background-color: var(--bg-surface);
-  border-radius: 4px;
   padding: 1.25rem;
   overflow-x: auto;
   margin: 1.5rem 0;
@@ -156,14 +171,11 @@ code, pre {
 .prose code:not(pre code) {
   background-color: var(--bg-surface);
   padding: 0.15rem 0.4rem;
-  border-radius: 3px;
   font-size: 0.88em;
 }
 
 /* ── Tags ──────────────────────────────────────── */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
   color: var(--text-muted);
 }
 

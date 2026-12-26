@@ -59,9 +59,7 @@ const formattedUpdated = updatedDate?.toLocaleDateString('en-US', {
         <header class="blog-post__header">
           <div class="blog-post__meta meta">
             <span>{category}</span>
-            <span class="blog-post__sep">&middot;</span>
             <time datetime={pubDate.toISOString()}>{formattedDate}</time>
-            <span class="blog-post__sep">&middot;</span>
             <span>{readingTime} min read</span>
           </div>
           <h1 class="blog-post__title">{title}</h1>
@@ -94,18 +92,14 @@ const formattedUpdated = updatedDate?.toLocaleDateString('en-US', {
     margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
   }
-
-  .blog-post__sep { opacity: 0.5; }
 
   .blog-post__title {
     margin-bottom: 0.75rem;
   }
 
   .blog-post__updated {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
     color: var(--text-muted);
     margin-bottom: 0.75rem;
   }

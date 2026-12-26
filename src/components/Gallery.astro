@@ -1,34 +1,19 @@
 ---
-interface Photo {
-  avif: string;
-  jpg: string;
-  width: number;
-  height: number;
-  alt: string;
-}
+import type { ComponentProps } from 'astro/types';
+import Photo from './Photo.astro';
 
 interface Props {
-  photos: Photo[];
+  /** The first photo is shown large, the other four beside it. */
+  photos: Omit<ComponentProps<typeof Photo>, 'sizes'>[];
 }
 
 const { photos } = Astro.props;
 ---
 
 <div class="gallery">
-  {photos.map(photo => (
+  {photos.map((photo, i) => (
     <div class="gallery__item">
-      <picture>
-        <source type="image/avif" srcset={photo.avif} />
-        <img
-          src={photo.jpg}
-          width={photo.width}
-          height={photo.height}
-          class="gallery-media"
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <Photo {...photo} sizes={i === 0 ? '(max-width: 700px) 92vw, 600px' : '(max-width: 700px) 46vw, 300px'} />
     </div>
   ))}
 </div>
@@ -36,14 +21,15 @@ const { photos } = Astro.props;
 <style>
   .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0.75rem;
   }
-  .gallery__item { overflow: hidden; border-radius: 3px; }
-  .gallery-media {
-    width: 100%; height: 100%;
-    aspect-ratio: 3 / 4; object-fit: cover;
-  }
+  .gallery__item { position: relative; aspect-ratio: 3 / 4; }
+  .gallery__item:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .gallery__item :global(.photo) { position: absolute; inset: 0; }
 
-  @media (max-width: 768px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) {
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery__item:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  }
 </style>
