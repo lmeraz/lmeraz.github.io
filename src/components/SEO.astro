@@ -1,4 +1,6 @@
 ---
+import { castingProfiles, socials } from '../lib/profiles';
+
 interface Props {
   title: string;
   description: string;
@@ -25,7 +27,7 @@ const {
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://luismeraz.com';
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, siteUrl).toString();
-const fullTitle = title === 'Luis Meraz' ? title : `${title} | Luis Meraz`;
+const fullTitle = title.startsWith('Luis Meraz') ? title : `${title} | Luis Meraz`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 ---
 
@@ -42,7 +44,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImageUrl} />
-<meta property="og:image:alt" content={`${title} — Luis Meraz`} />
+<meta property="og:image:alt" content="Luis Meraz" />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 {tags.map(tag => <meta property="article:tag" content={tag} />)}
@@ -53,7 +55,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
-<meta name="twitter:image:alt" content={`${title} — Luis Meraz`} />
+<meta name="twitter:image:alt" content="Luis Meraz" />
 
 {/* JSON-LD */}
 <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -70,12 +72,11 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
       "@id": `${siteUrl}/#person`,
       name: "Luis Meraz",
       url: siteUrl,
-      jobTitle: "Actor & Creator",
+      jobTitle: "Actor",
       email: "contact@luismeraz.com",
       sameAs: [
-        "https://www.imdb.com/name/nm16037724/",
-        "https://www.instagram.com/itsluismeraz",
-        "https://www.tiktok.com/@itsluismeraz",
+        ...socials.map(s => s.href),
+        ...castingProfiles.map(p => p.href),
         "https://github.com/lmeraz",
       ],
     },

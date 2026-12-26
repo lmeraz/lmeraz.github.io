@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every morning so the homepage credits match the résumé Google Doc.
+  schedule:
+    - cron: '23 13 * * *'
   workflow_dispatch:
 
 permissions:

@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="About"
-  description="Luis Meraz — actor and creator in Los Angeles."
+  description="How Luis Meraz went from software engineer to actor and clown in Los Angeles."
 >
   <section class="section">
     <div class="container">
@@ -23,7 +23,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p>
           I returned home to find the small things that bring me delight. I got
           curious about what brings me joy and grief. I realized it's ok to stay
-          in a problem. Problems are fun! I discovered clown around that time.
+          in a problem. Problems are fun! I discovered clowning around that time.
           And now I'm different. I intend to share this of myself with you.
         </p>
         <p>Oh, and I have a dog named Manny.</p>
@@ -32,31 +32,51 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           fuck around and find out budget.
         </p>
 
-        <picture>
-          <source
-            type="image/avif"
-            srcset="/images/optimized/photos/luis-sailing-640.avif"
-          />
-          <img
-            src="/images/optimized/photos/luis-sailing-640.jpg"
-            width="1536"
-            height="2048"
-            alt="Luis Meraz sailing"
-            class="about__photo"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
+        <div class="about__photos">
+          <picture>
+            <source type="image/avif" srcset="/images/optimized/photos/luis-sailing-640.avif" />
+            <img
+              src="/images/optimized/photos/luis-sailing-640.jpg"
+              width="1536"
+              height="2048"
+              alt="Luis Meraz sailing"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="/images/optimized/photos/luis-surfing-384.avif" />
+            <img
+              src="/images/optimized/photos/luis-surfing-384.jpg"
+              width="384"
+              height="678"
+              alt="Luis Meraz carrying a surfboard at sunset"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+
+        <p>
+          <a href="mailto:contact@luismeraz.com">contact@luismeraz.com</a><br />
+          <a href="https://github.com/lmeraz">My code on GitHub</a>
+        </p>
       </div>
     </div>
   </section>
 
   <style>
-    .about__photo {
-      width: min(100%, 24rem);
-      height: auto;
-      border-radius: 4px;
-      margin-top: 1rem;
+    .about__photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 2rem 0;
+    }
+
+    .about__photos img {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      margin: 0;
     }
   </style>
 </BaseLayout>
