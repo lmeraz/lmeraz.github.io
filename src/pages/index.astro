@@ -1,110 +1,231 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PostCard from "../components/PostCard.astro";
-import { getCollection } from "astro:content";
-import { readingTimeMinutes } from "../lib/reading-time";
+import ReelCard from "../components/ReelCard.astro";
+import Gallery from "../components/Gallery.astro";
+import { castingProfiles } from "../lib/profiles";
+import { getCredits, RESUME_DOC } from "../lib/resume";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
+const credits = await getCredits();
+
+const optimized = "/images/optimized";
+const photo = (path: string, width: number, height: number, alt: string) => ({
+  avif: `${optimized}/${path}.avif`,
+  jpg: `${optimized}/${path}.jpg`,
+  width,
+  height,
+  alt,
+});
+
+const photos = [
+  photo("headshots/luis-meraz-headshot-commercial-900", 900, 1349, "Luis Meraz commercial headshot, smiling in a blue shirt"),
+  photo("headshots/luis-meraz-headshot-theatrical-900", 4686, 5858, "Luis Meraz theatrical headshot in a black t-shirt"),
+  photo("photos/luis-zach-smackdown-breath-640", 4160, 5436, "Luis Meraz performing in Smackdown"),
+  photo("photos/do-tell-warm-up-640", 4160, 5335, "Luis Meraz leading a Do Tell warm-up"),
+  photo("photos/luis-zach-smackdown-stunned-640", 3758, 5215, "Luis Meraz and Zach on stage in Smackdown"),
+  photo("photos/do-tell-directing-640", 4160, 6240, "Luis Meraz directing a Do Tell production"),
+];
 ---
 
-<BaseLayout title="Luis Meraz" description="Luis Meraz — actor and creator.">
+<BaseLayout
+  title="Luis Meraz | Actor · Los Angeles"
+  description="Luis Meraz is a bilingual comedic actor, clown and improviser in Los Angeles. Reels, résumé and contact."
+>
+  {/* First screen */}
   <section class="section">
-    <div class="container">
-      <div class="hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__heading">Create and Play.</h1>
-          <p class="hero__description">
-            Clown &amp; Engineer. I write about my many peculiar talents and
-            interests.
-          </p>
-          <p class="hero__links">
-            <a href="/blog" class="text-link">Read the blog</a>
-          </p>
-        </div>
-        <div class="hero__image">
-          <picture>
-            <source
-              type="image/avif"
-              srcset="/images/optimized/headshots/luis-meraz-headshot-theatrical-900.avif"
-            />
-            <img
-              src="/images/optimized/headshots/luis-meraz-headshot-theatrical-900.jpg"
-              width="4686"
-              height="5858"
-              alt="Luis Meraz theatrical headshot"
-              class="hero__photo"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
+    <div class="container hero">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/images/optimized/headshots/luis-meraz-headshot-theatrical-900.avif"
+        />
+        <img
+          src="/images/optimized/headshots/luis-meraz-headshot-theatrical-900.jpg"
+          width="4686"
+          height="5858"
+          alt="Luis Meraz headshot"
+          class="hero__photo"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <div>
+        <h1 class="hero__name">Luis Meraz</h1>
+        <p class="hero__lane">Actor, clown and improviser in Los Angeles</p>
+        <p class="hero__pitch">
+          Bilingual comedic actor trained in clown, commedia and improv.
+        </p>
+        <p class="hero__actions">
+          <a href="#reel" class="button button--primary">Watch reel</a>
+          <a href="#resume" class="button">Résumé</a>
+          <a href="#contact" class="button">Contact</a>
+        </p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="reel">
+    <div class="container">
+      <h2 class="section-heading">Reel</h2>
+      <ReelCard slug="comedy" vimeoId="1130100675" vimeoHash="7a233520f4" title="Luis Meraz comedy reel" label="Comedy" eager />
+      <div class="reels__more">
+        <ReelCard slug="drama" vimeoId="1130100691" vimeoHash="9eab30c515" title="Luis Meraz dramatic reel" label="Drama" />
+        <ReelCard slug="theater" vimeoId="1206593117" vimeoHash="c6631ddb6f" title="Luis Meraz theater reel" label="Theater" />
+      </div>
+    </div>
+  </section>
+
+  {/* Credits are read from the résumé Google Doc at build time: src/lib/resume.ts */}
+  <section class="section" id="resume">
+    <div class="container">
+      <h2 class="section-heading">Credits</h2>
+      {
+        credits.map(({ heading, rows }) => (
+          <div class="credits">
+            <h3>{heading}</h3>
+            <ul>
+              {rows.map(([project, role, company]) => (
+                <li class="credit">
+                  <span class="credit__project">{project}</span>
+                  <span>{role}</span>
+                  <span class="credit__company">{company}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="links">
+        <a href={`${RESUME_DOC}/preview`} class="text-link" target="_blank" rel="noopener noreferrer">View full résumé</a>
+        <a href={`${RESUME_DOC}/export?format=pdf`} class="text-link">Download PDF</a>
+      </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2 class="section-heading">Latest Posts</h2>
-      {
-        posts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            tags={post.data.tags}
-            category={post.data.category}
-            readingTime={readingTimeMinutes(post.body)}
-            id={post.id}
-          />
-        ))
-      }
-      <p style="margin-top: 1.5rem;">
-        <a href="/blog" class="text-link">All posts &rarr;</a>
+      <h2 class="section-heading">Bio</h2>
+      <p>
+        Luis Meraz is a bilingual Mexican American actor and clown in Los
+        Angeles. He trained in clown with Christopher Bayes and Spymonkey's
+        Aitor Basauri, in commedia dell'arte with Ivano Conte, and in improv at
+        Upright Citizens Brigade. He used to be a software engineer at Meta and
+        Lyft. He runs Do Tell, which produces theater and short films.
+      </p>
+      <p class="links"><a href="/about" class="text-link">More about Luis</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-heading">Photos</h2>
+      <Gallery photos={photos} />
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-heading">Contact</h2>
+      <p>
+        <a href="mailto:contact@luismeraz.com" class="text-link contact__email">contact@luismeraz.com</a>
+      </p>
+      <p class="contact__label">Casting profiles</p>
+      <p class="links links--tight">
+        {
+          castingProfiles.map((p) => (
+            <a href={p.href} class="text-link" target="_blank" rel="noopener noreferrer">{p.label}</a>
+          ))
+        }
       </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero__grid {
+  [id] { scroll-margin-top: 1rem; }
+
+  .hero {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
     align-items: center;
   }
 
-  .hero__heading {
-    margin-bottom: 0.75rem;
-  }
-
-  .hero__description {
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    max-width: 32rem;
-  }
-
-  .hero__links {
-    display: flex;
-    gap: 1.25rem;
-  }
-
   .hero__photo {
-    width: clamp(9rem, 22vw, 12rem);
+    width: 100%;
     height: auto;
     border-radius: 4px;
-    object-fit: cover;
-    aspect-ratio: 3 / 4;
   }
 
-  @media (max-width: 600px) {
-    .hero__grid {
-      grid-template-columns: 1fr;
-    }
+  .hero__name { font-size: clamp(2.2rem, 6vw, 3.25rem); line-height: 1.05; }
+  .hero__lane { margin-top: 0.75rem; font-size: 1.15rem; line-height: 1.4; }
+  .hero__pitch { margin-top: 0.5rem; color: var(--text-muted); line-height: 1.5; }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .button {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .button:hover { border-color: var(--accent); }
+  .button--primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .button--primary:hover { background-color: var(--accent-hover); }
+
+  .reels__more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .credits + .credits { margin-top: 1.75rem; }
+  .credits h3 { margin-bottom: 0.5rem; }
+
+  .credit {
+    display: grid;
+    grid-template-columns: 5fr 3fr 5fr;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    line-height: 1.45;
+  }
+  .credit__project { font-weight: 600; }
+  .credit__company { color: var(--text-muted); }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .links--tight { margin-top: 0.25rem; }
+
+  .contact__email { font-size: 1.25rem; }
+  .contact__label { margin-top: 1.25rem; color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: 1fr; }
     .hero__photo {
-      width: 12rem;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: 50% 12%;
     }
+    .credit {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
+      padding: 0.6rem 0;
+    }
+    .credit__project { grid-column: 1 / -1; }
   }
 </style>
