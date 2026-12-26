@@ -132,7 +132,7 @@ const photos = [
       <p class="links links--tight">
         {
           castingProfiles.map((p) => (
-            <a href={p.href} class="text-link" target="_blank" rel="noopener noreferrer">{p.label}</a>
+            <a href={p.href} hidden={p.hidden} class="text-link" target="_blank" rel="noopener noreferrer">{p.label}</a>
           ))
         }
       </p>
